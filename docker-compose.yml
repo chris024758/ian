@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  antigravity:
+    build: .
+    container_name: antigravity-dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./results:/app/results
+    environment:
+      - ANTIGRAVITY_DATA_DIR=/app/data
+      - ANTIGRAVITY_MODELS_DIR=/app/models
+      - ANTIGRAVITY_RESULTS_DIR=/app/results
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

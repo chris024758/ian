@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Trained model artifacts (large files — regenerate locally)
+models/checkpoints/*.pkl
+models/checkpoints/*.keras
+models/checkpoints/*.h5
+
+# Generated data
+data/processed/features.csv
+data/raw/
+
+# Results / plots
+results/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Test artifacts
+test_smoke.py
+
+# Logs
+*.log
